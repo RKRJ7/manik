@@ -1,3 +1,4 @@
+import {useIdentity,initials} from '../cloud/identity';
 import {AccountLink} from '../cloud/Account';
 import React, {useEffect, useState} from 'react';
 
@@ -28,6 +29,7 @@ function initialTheme() {
 }
 export function Shell({section, title, children}) {
   const [theme, setTheme] = useState(initialTheme);
+  const {name}=useIdentity();
   useEffect(() => {
     document.title = title + ' · manik';
     document.documentElement.style.colorScheme = theme;
@@ -43,7 +45,7 @@ export function Shell({section, title, children}) {
     <header className="mast"><div className="mast-inner">
       <a className="brand" href="/" aria-label="manik homepage">MANIK<span>FILMMAKING, TOGETHER.</span></a>
       <nav aria-label="Workspace">{sections.map(([url, label]) => <a key={url} href={url} aria-current={label === section ? 'location' : undefined}>{label}</a>)}</nav>
-      <div className="utilities"><AccountLink/><button className="theme" onClick={toggleTheme} aria-label={'Switch to ' + (theme === 'light' ? 'dark' : 'light') + ' mode'} title={'Switch to ' + (theme === 'light' ? 'dark' : 'light') + ' mode'}><Icon name={theme === 'light' ? 'moon' : 'sun'}/></button><a className="avatar" href="/profile" aria-label="Anika Sen, filmmaker profile" aria-current={section === 'Profile' ? 'page' : undefined}>AS</a></div>
+      <div className="utilities"><AccountLink/><button className="theme" onClick={toggleTheme} aria-label={'Switch to ' + (theme === 'light' ? 'dark' : 'light') + ' mode'} title={'Switch to ' + (theme === 'light' ? 'dark' : 'light') + ' mode'}><Icon name={theme === 'light' ? 'moon' : 'sun'}/></button><a className="avatar" href="/profile" aria-label={name+', filmmaker profile'} aria-current={section === 'Profile' ? 'page' : undefined}>{initials(name)}</a></div>
     </div></header>
     <main id="content" className="wrap">{children}</main>
     <footer className="foot"><a href="/">MANIK</a><span>Design preview · Sample records</span><a href="/people">Community</a><a href="/profile">Filmmaker profile <Icon name="diagonal" size={14}/></a></footer>

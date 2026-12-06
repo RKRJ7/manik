@@ -29,7 +29,7 @@ function resolvePage(path,publications=[]) {
     case '/marketplace': return ['Marketplace', 'Marketplace', <Marketplace/>];
     case '/academy': return ['Academy', 'Academy', <AcademyHome/>];
     case '/people': return ['Profile','Filmmaker directory',<Directory/>];
-    case '/profile': return ['Profile', 'Anika Sen', <Portfolio/>];
+    case '/profile': return ['Profile', 'Your profile', <Portfolio/>];
   }
   const scene = scenes.find(s => path === '/studio/scenes/' + s.id);
   if(scene && ['shots','board'].includes(new URLSearchParams(location.search).get('view')))return ['Studio','Production planning',<Production legacyScene={scene.id}/>];
