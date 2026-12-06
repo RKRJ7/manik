@@ -1,4 +1,3 @@
-import {archivedDocuments} from '../community/archive';
 import {revisionStore} from '../revisionStore';
 import {scenes} from '../studio/data';
 export const types = ['Action','Character','Dialogue','Parenthetical','Transition','Shot'];
@@ -12,7 +11,7 @@ export function draft(sample=false) {
 }
 const writerStore=revisionStore('manik-writing','scripts');
 export const save=writerStore.save;
-export async function documents(){const saved=await writerStore.documents();const ids=new Set(saved.map(r=>r.id));return [...saved,...archivedDocuments().filter(r=>!ids.has(r.id))];}
+export const documents=writerStore.documents;
 export function download(doc,format) {
   const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const paragraph=(type,text)=>'<Paragraph Type="'+type+'"><Text>'+esc(text)+'</Text></Paragraph>';

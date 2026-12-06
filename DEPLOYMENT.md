@@ -27,6 +27,8 @@ function. Set these environment variables in Vercel, then deploy:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 - `OPENAI_API_KEY` (server only)
+- `GEMINI_API_KEY` (server only, used alone or when OpenAI reports exhausted credits or a rate limit)
+- `GEMINI_MODEL` (optional model override)
 - `OPENAI_MODEL` (default `gpt-4.1-mini`)
 
 Never commit `.env.local`. Restart the local server after editing it. Changing
@@ -50,7 +52,7 @@ live listing checkout is disabled. Institute awards and learning certificates ar
 sample completion records, not independently verified qualifications. Rank and
 sample profile data remain fixtures. Do not advertise these workflows as real
 commerce or accredited certification until the services and issuer controls are
-implemented. Guest editing still uses IndexedDB; signed-in writes use Supabase.
+implemented. Workspace access and saves require sign-in. Earlier IndexedDB records can be imported from their original browser and origin.
 No real-time collaboration is included.
 
 Cloud attachments use content-addressed paths in a private bucket. They are

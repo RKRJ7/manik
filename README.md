@@ -28,15 +28,14 @@ node --test tests/*.test.js
 - Original sample listings and released-film references with credited sources
 - Interactive cinematography applications, exercises and sample completion records
 - 16 procedural 3D sets and 38 editable assets, cameras, lighting and GLB export
-- Offline design proposals and authenticated OpenAI suggestions
+- Offline design proposals and authenticated OpenAI and Gemini suggestions
 - Supabase accounts, private cloud workspaces and storage, public listing publication
 - Explicit import of a device's guest work into an account
 
 ## Database and hosting
 
 Follow [DEPLOYMENT.md](DEPLOYMENT.md). Apply both SQL migrations before using
-cloud saves. A Vercel function and SPA route configuration are included. Without
-login, edits remain in browser-local IndexedDB; login uses private Supabase data.
+cloud saves. A Vercel function and SPA route configuration are included. Sign in to open the workspace. Scripts, sets and attachments are saved to Supabase. IndexedDB is read only when importing earlier work.
 
 Payments, legal assignments, institute review and accredited credentials are not
 live services. Sample transactions and awards remain clearly labelled demonstrations.

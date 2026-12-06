@@ -1,58 +1,43 @@
-import {archive} from '../community/archive';
-import React from 'react';
-import {art, scenes, sceneUrl} from './data';
-import {Back, Heading, Icon, LinkButton} from './ui';
+import React,{useEffect,useState} from 'react';
+import {useIdentity} from '../cloud/identity';
+import {documents,draft,save} from '../writer/model';
+import {Heading,LinkButton} from './ui';
 
-const first = scenes[0];
-const tools = [
-  {name:'3D set designer',view:'sets',art:'last-monsoon',label:'Sets, cameras & AI design',icon:'board'},
-  { name: 'Screenplay', view: 'screenplay', art: 'waiting-room', label: 'Source draft 03', icon: 'script' },
-  { name: 'Shot plan', view: 'shots', art: 'footbridge', label: 'Camera & coverage', icon: 'shots' },
-  { name: 'Storyboard', view: 'board', art: 'platform-board', label: 'Visual planning', icon: 'board' }
-];
-
-export function Studio() {
-  const selected = first;
-  return <>
-    <div className="desk-context"><span>Studio</span><Icon name="chevron" size={12}/>Production desk</div>
-    <section className="project-stage" aria-label="Current project">
-      <img className="stage-image" src={art(selected.art)} alt="" fetchPriority="high"/>
-      <div className="stage-copy">
-        <span className="project-state"><i/>Pre-production</span>
-        <h1>The Last<br/>Monsoon</h1>
-        <div className="film-meta"><span>Short film</span><span>Hindi</span><span>Dir. Anika Sen</span></div>
-        <p className="stage-logline">On a rain-soaked platform in Old Delhi, a woman with a pocket watch must decide whether to board the last train.</p>
-        <div className="stage-actions"><a className="action" href="/studio/production">Production plan</a><LinkButton href="/studio/write">Open screenplay</LinkButton><a className="ghost" href={sceneUrl(selected, 'shots')}><Icon name="shots" size={16}/>Shot plan</a></div>
-      </div>
-      <aside className="scene-tray" aria-label="Open a scene">
-        <div className="tray-heading"><h2>Scene registry</h2><span>{scenes.length} scenes</span></div>
-        <div className="tray-list">{scenes.map(scene => <a key={scene.id} href={sceneUrl(scene)}>
-          <img src={art(scene.art)} alt=""/><span><small>SC. {scene.number} · {scene.time}</small><strong>{scene.title}</strong></span>
-        </a>)}</div>
-
-      </aside>
-    </section>
-    <section className="tool-shelf"><div className="section-head"><h2>Project tools</h2><span className="micro">Scene {selected.number} / {selected.title}</span></div>
-      <div className="tool-grid">{tools.map(tool => <a key={tool.view} href={tool.view === 'sets' ? '/studio/sets' : tool.view === 'screenplay' ? '/studio/write' : sceneUrl(selected, tool.view)} className="tool-card">
-        <img src={art(tool.art)} alt=""/><span className="tile-icon"><Icon name={tool.icon}/></span>
-        <div><small>{tool.label}</small><h3>{tool.name}</h3></div><span className="tile-launch"><Icon name="diagonal" size={17}/></span>
-      </a>)}</div>
-    </section>
-    <section className="community-section"><div className="section-head"><h2>Production archive</h2><span className="micro">Completed shorts</span></div><div className="tool-grid">{archive.map(f=><a key={f.id} className="tool-card" href={'/studio/write?script='+f.id}><img src={art(f.art)} alt=""/><div><small>{f.year} · {f.role}</small><h3>{f.title}</h3></div><span className="tile-launch"><Icon name="diagonal"/></span></a>)}</div></section>
-  </>;
-}
-const views = [['screenplay', 'Screenplay'], ['shots', 'Shot plan'], ['board', 'Storyboard']];
-export function Scene({scene}) {
-  const selected = new URLSearchParams(location.search).get('view');
-  const view = views.some(([id]) => id === selected) ? selected : 'screenplay';
-  return <>
-    <Back href="/studio">Production desk</Back>
-    <Heading context="Private project / Short film" title="The Last Monsoon"><span className="status"><i/>Pre-production</span></Heading>
-    <div className="scene-layout"><aside className="scene-index"><img className="scene-still" src={art(scene.art)} alt=""/><p className="kicker">Scene registry</p>{scenes.map(s => <a href={sceneUrl(s, view)} aria-current={s.id === scene.id ? 'page' : undefined} key={s.id}><span className="scene-no">{s.number}</span><span><small>{s.slug} / {s.time}</small><strong>{s.title}</strong></span></a>)}</aside>
-      <section className="scene-content"><div className="scene-heading"><p className="kicker">Scene {scene.number} · Source draft 03</p><h2>{scene.title}</h2></div>
-        <nav className="tabs" aria-label="Scene views"><a href={'/studio/sets?scene='+scene.id}>3D set</a>{views.map(([id, label]) => <a key={id} aria-current={view === id ? 'page' : undefined} href={sceneUrl(scene, id)}>{label}</a>)}</nav>
-        {view === 'screenplay' && <article className="script-page"><div className="script-stamp">THE LAST MONSOON <span>DRAFT 03</span></div><h3>{scene.slug} {scene.title.toUpperCase()} — {scene.time.toUpperCase()}</h3>{scene.lines.map(line => <p key={line}>{line}</p>)}<small>Production reference · Draft 03</small><LinkButton href={'/studio/write?scene=' + scene.id}>Edit working draft</LinkButton></article>}
-      </section>
-    </div>
-  </>;
+export function Studio(){
+ const {name}=useIdentity();
+ const [stories,setStories]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ useEffect(()=>{documents().then(setStories).catch(e=>setError(e.message));},[]);
+ async function createStory(event){
+   event.preventDefault();
+   const title=new FormData(event.currentTarget).get('title').trim();
+   if(!title||busy)return;
+   setBusy(true);setError('');
+   try{
+     const doc={...draft(),title,author:name};
+     await save({id:doc.id,doc,history:[]},0);
+     location.assign('/studio/write?script='+doc.id);
+   }catch(e){setBusy(false);setError(e.message);}
+ }
+ return <>
+   <Heading context={name+' · Production desk'} title="Your stories"/>
+   <section className="project-stage story-stage">
+     <img className="stage-image" src="/assets/studio/waiting-room.jpg" alt=""/>
+     <div className="stage-copy"><h2>Start a new story</h2>
+       <form id="new-story" className="story-form" onSubmit={createStory}>
+         <label>Story title<input name="title" placeholder="Working title" required pattern=".*\S.*" maxLength={200}/></label>
+         <button className="action" disabled={busy}>{busy?'Creating…':'Create story'}</button>
+       </form>
+     </div>
+   </section>
+   {error&&<p role="alert">{error}</p>}
+   <section className="community-section"><h2>Your screenplays</h2>
+   {stories?.length===0&&<p>Your first screenplay will appear here.</p>}
+   {!stories&&!error&&<p role="status">Loading your stories…</p>}
+   <div className="story-grid">{stories?.map(({doc})=>{
+     const query='?'+new URLSearchParams({script:doc.id});
+     return <article className="credit" key={doc.id}><small>{doc.scenes.length} {doc.scenes.length===1?'scene':'scenes'}</small>
+       <h3>{doc.title}</h3><p>{doc.author}</p><div className="stage-actions"><LinkButton href={'/studio/write'+query}>Open screenplay</LinkButton>
+       <a href={'/studio/production'+query}>Production plan</a><a href={'/studio/sets'+query}>Set designer</a></div></article>;
+   })}</div></section>
+ </>;
 }

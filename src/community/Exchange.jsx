@@ -2,19 +2,19 @@ import {useIdentity,displayName} from '../cloud/identity';
 import {cloudUser} from '../cloud/client';
 import {publishListing} from '../cloud/listings';
 import {listings,ranks} from '../studio/data';
-import {archive} from './archive';
 import React,{useEffect,useState} from 'react';
-import {documents,draft,download} from '../writer/model';
+import {documents,download} from '../writer/model';
 import {Back,Heading,LinkButton} from '../studio/ui';
 import {useCommunity} from './state';
 export function Publish(){
  const {state,commit}=useCommunity(),[scripts,setScripts]=useState([]),[error,setError]=useState(''),[poster,setPoster]=useState(''),[busy,setBusy]=useState(false);
- useEffect(()=>{documents().then(rows=>setScripts([...(rows.some(s=>s.id==='last-monsoon')?[]:[draft(true)]),...rows.map(s=>s.doc)])).catch(()=>setError('Unable to read saved screenplays.'));},[]);
+ useEffect(()=>{documents().then(rows=>setScripts(rows.map(s=>s.doc))).catch(()=>setError('Unable to read saved screenplays.'));},[]);
  async function publish(e){
  e.preventDefault();if(!poster||busy)return;setBusy(true);
- const fields=Object.fromEntries(new FormData(e.currentTarget)),user=await cloudUser(),doc=scripts.find(d=>d.id===fields.script),id=crypto.randomUUID();
- const record={id,title:doc.title,writer:user?displayName(user):doc.author||'Guest filmmaker',owner:user?.id||'anika',genre:fields.genre.trim(),language:fields.language.trim(),format:fields.format,pages:Number(fields.pages),price:'₹'+Number(fields.price).toLocaleString('en-IN'),poster,alt:'Poster for '+doc.title,logline:fields.logline.trim(),excerpt:fields.excerpt.trim(),snapshot:structuredClone(doc)};
- try{if(user)await publishListing(record);if(await commit({publications:[...state.publications,record]}))location.assign('/marketplace/'+id);else setBusy(false);}catch(e){setError(e.message);setBusy(false);}
+ try{const fields=Object.fromEntries(new FormData(e.currentTarget)),user=await cloudUser(),doc=scripts.find(d=>d.id===fields.script),id=crypto.randomUUID();
+ if(!user)throw Error('Sign in to publish.');
+ const record={id,title:doc.title,writer:displayName(user),owner:user.id,genre:fields.genre.trim(),language:fields.language.trim(),format:fields.format,pages:Number(fields.pages),price:'₹'+Number(fields.price).toLocaleString('en-IN'),poster,alt:'Poster for '+doc.title,logline:fields.logline.trim(),excerpt:fields.excerpt.trim(),snapshot:structuredClone(doc)};
+ await publishListing(record);if(await commit({publications:[...state.publications,record]}))location.assign('/marketplace/'+id);else setBusy(false);}catch(e){setError(e.message);setBusy(false);}
  }
  return <><Back href="/marketplace">Marketplace</Back><Heading context="Writer’s desk" title="List a screenplay"/><form className="community-form credit publish" onSubmit={publish}><p>Publish a poster, credits and excerpt to the catalogue. Signed-in publication is public; the complete screenplay and later edits stay private.</p><label>Working screenplay<select required name="script">{scripts.map(d=><option key={d.id} value={d.id}>{d.title}</option>)}</select></label><label>Poster image<input type="file" required accept="image/jpeg,image/png,image/webp" onChange={async e=>{setPoster('');setError('');const f=e.target.files[0];if(!f)return;if(f.size>4000000||!['image/jpeg','image/png','image/webp'].includes(f.type)){setError('Choose a JPEG, PNG or WebP under 4 MB.');return;}const reader=new FileReader();reader.onload=()=>setPoster(reader.result);reader.onerror=()=>setError('Could not read the poster.');reader.readAsDataURL(f);}}/></label>
  {['Genre','Language','Pages','Price'].map(k=><label key={k}>{k}{k==='Price'?' (INR)':''}<input name={k.toLowerCase()} required type={['Pages','Price'].includes(k)?'number':'text'} min="1"/></label>)}<label>Format<select name="format"><option>Short</option><option>Feature</option></select></label>{['Logline','Excerpt'].map(k=><label key={k}>{k}<textarea required name={k.toLowerCase()}/></label>)}<label><span><input required type="checkbox"/> I control the rights to this screenplay and poster.</span></label><p role="alert">{error}</p><button disabled={!poster||busy||!scripts.length}>Publish listing</button></form></>;

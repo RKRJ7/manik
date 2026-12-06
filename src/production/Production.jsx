@@ -1,6 +1,5 @@
-import {seedProduction} from '../community/productionHistory';
 import React,{useEffect,useState} from 'react';
-import {documents,draft} from '../writer/model';
+import {documents} from '../writer/model';
 import {Back,Icon} from '../studio/ui';
 import {store,uid,presets,project,sourceText,forms,labels,projectWide} from './model';
 import './production.css';
@@ -10,12 +9,12 @@ const href=(script,scene,view)=>'/studio/production?'+new URLSearchParams({scrip
 export function Production({legacyScene}){
   const [data,setData]=useState(),[error,setError]=useState('');
   useEffect(()=>{Promise.all([documents(),store.documents()]).then(([scripts,plans])=>{
-    const id=params.get('script')||'last-monsoon',record=scripts.find(s=>s.id===id);
-    if(!record&&id!=='last-monsoon')throw Error('This screenplay is unavailable on this device.');
-    const doc=record?.doc||draft(true),rev=record?.revision||0;
-    setData({doc,rev,initial:seedProduction(plans.find(p=>p.id===id)||project(doc,rev))});
+    const id=params.get('script')||(legacyScene?'last-monsoon':scripts[0]?.id),record=scripts.find(s=>s.id===id);
+    if(!record)throw Error('Choose or create a story in the studio.');
+    const doc=record.doc,rev=record.revision;
+    setData({doc,rev,initial:plans.find(p=>p.id===id)||project(doc,rev)});
   }).catch(e=>setError(e.message));},[]);
-  return data?<Desk {...data} legacyScene={legacyScene}/>:<p role="status">{error||'Opening production…'}</p>;
+  return data?<Desk {...data} legacyScene={legacyScene}/>:<p role="status">{error||'Opening production…'} {error&&<a href="/studio">Open studio →</a>}</p>;
 }
 function Desk({doc,rev,initial,legacyScene}){
   const [plan,setPlan]=useState(initial),[edit,setEdit]=useState(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
@@ -29,7 +28,7 @@ function Desk({doc,rev,initial,legacyScene}){
     setBusy(true);setMessage('');
     try{next={...next,activity:[{id:uid(),title:description,at:new Date().toISOString(),scene:id},...next.activity]};
       if(!next.scenes[id])next.scenes={...next.scenes,[id]:{source:sourceText(scene),revision:rev}};
-      next.revision=await store.save(next,plan.revision);setPlan(next);setEdit(null);setMessage('Saved on this device');
+      next.revision=await store.save(next,plan.revision);setPlan(next);setEdit(null);setMessage('Saved to your account');
     }catch(e){setMessage(e.message);}finally{setBusy(false);}
   }
   function move(record,direction){

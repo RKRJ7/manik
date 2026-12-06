@@ -1,3 +1,5 @@
+import {Identity} from '../cloud/identity';
+import {supabase} from '../cloud/client';
 import {Account} from '../cloud/Account';
 import {craftMembers} from '../community/members';
 import {Directory} from '../community/Directory';
@@ -5,7 +7,7 @@ import React,{lazy,Suspense} from 'react';
 const SetDesigner=lazy(()=>import('../setdesign/SetDesigner').then(m=>({default:m.SetDesigner})));
 import {createRoot} from 'react-dom/client';
 import {Shell, Heading, LinkButton} from './ui';
-import {Scene, Studio} from './Studio';
+import {Studio} from './Studio';
 import {Marketplace, Listing} from './Discovery';
 import {Community,useCommunity} from '../community/state';
 import {AcademyHome,Workshop} from '../community/Academy';
@@ -13,7 +15,7 @@ import {tracks} from '../community/labs';
 import {makers} from '../community/catalog';
 import {Portfolio,Publish} from '../community/Exchange';
 import '../community/community.css';
-import {scenes, listings} from './data';
+import {listings} from './data';
 import './studio.css';
 import {Production} from '../production/Production';
 import {Writer} from '../writer/Writer';
@@ -31,9 +33,11 @@ function resolvePage(path,publications=[]) {
     case '/people': return ['Profile','Filmmaker directory',<Directory/>];
     case '/profile': return ['Profile', 'Your profile', <Portfolio/>];
   }
-  const scene = scenes.find(s => path === '/studio/scenes/' + s.id);
-  if(scene && ['shots','board'].includes(new URLSearchParams(location.search).get('view')))return ['Studio','Production planning',<Production legacyScene={scene.id}/>];
-  if (scene) return ['Studio', scene.title, <Scene scene={scene}/>];
+  if(path.startsWith('/studio/scenes/')){
+    const scene=decodeURIComponent(path.slice('/studio/scenes/'.length));
+    const view=new URLSearchParams(location.search).get('view');
+    return ['Studio','Scene',['shots','board'].includes(view)?<Production legacyScene={scene}/>:<Writer legacyScene={scene}/>];
+  }
   const track=tracks.find(t=>path==='/academy/'+t.id);
   if(track)return ['Academy',track.title,<Workshop track={track}/>];
   const maker=[...makers,...craftMembers].find(m=>path==='/profile/'+m.id);
@@ -49,4 +53,36 @@ function Page({publications}){
  return <Shell section={section} title={title}>{page}</Shell>;
 }
 function CommunityPage(){return <Page publications={useCommunity().state.publications}/>;}
-createRoot(document.getElementById('root')).render(/^\/(academy|profile|marketplace)(\/|$)/.test(path)?<Community><CommunityPage/></Community>:<Page/>);
+function Lab({token}){
+ const [error,setError]=React.useState('');
+ React.useEffect(()=>{
+   const controller=new AbortController();
+   fetch('/api/lab?'+new URLSearchParams({page:location.pathname}),{
+     headers:{Authorization:'Bearer '+token},signal:controller.signal
+   }).then(async response=>{
+     if(!response.ok)throw Error('This workshop could not be opened.');
+     const html=await response.text();
+     if(!controller.signal.aborted){document.open();document.write(html);document.close();}
+   }).catch(e=>{if(!controller.signal.aborted)setError(e.message)});
+   return ()=>controller.abort();
+ },[token]);
+ return <div className="boot" role="status">{error||'Opening workshop…'}</div>;
+}
+function Workspace(){
+ const [session,setSession]=React.useState(undefined);
+ React.useEffect(()=>{
+   if(!supabase){setSession(null);return;}
+   const {data}=supabase.auth.onAuthStateChange((event,next)=>{
+     if(event==='PASSWORD_RECOVERY'&&!location.search.includes('reset=1')){
+       location.replace('/account?reset=1');return;
+     }
+     setSession(next);
+   });
+   return ()=>data.subscription.unsubscribe();
+ },[]);
+ if(session===undefined)return <div className="boot" role="status">Opening Manik…</div>;
+ if(!session?.user)return <div className="work" data-theme="dark"><main className="wrap"><a className="brand" href="/">MANIK</a><Account/></main></div>;
+ if(path.startsWith('/labs/'))return <Lab token={session.access_token}/>;
+ return <Identity.Provider key={session.user.id} value={session.user}>{/^\/(academy|profile|marketplace)(\/|$)/.test(path)?<Community><CommunityPage/></Community>:<Page/>}</Identity.Provider>;
+}
+createRoot(document.getElementById('root')).render(<Workspace/>);

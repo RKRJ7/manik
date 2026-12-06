@@ -4347,7 +4347,7 @@ void main() {\r
     });
     get("current-palette").then((palette) => {
       const disp = document.querySelector("#paletteDisplay");
-      disp.innerHTML = palette.map((r) => `<div style="background-color: ${r}; font-size: 2em; color: ${r}">A</div>`).join("");
+      disp.innerHTML = (palette || []).map((r) => `<div style="background-color: ${r}; font-size: 2em; color: ${r}">A</div>`).join("");
     });
   }
   async function startHaldPreview() {

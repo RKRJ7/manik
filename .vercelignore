@@ -1,0 +1,9 @@
+.git
+.env*
+.vercel
+review
+dist
+node_modules
+vendor
+tests
+tools
