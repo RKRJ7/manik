@@ -1,0 +1,49 @@
+1:"$Sreact.fragment"
+2:I[3549,["3549","static/chunks/3549-d5e4a49f1c9798f8.js","2402","static/chunks/2402-2586e237a2398f5d.js","70","static/chunks/app/glossary/%5Bterm%5D/page-83e2f9b29dd3c7a1.js"],""]
+3:I[8937,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+8:I[8937,[],"ViewportBoundary"]
+9:I[8937,[],"MetadataBoundary"]
+7:X
+26:X
+26:C
+0:{"buildId":"ZVXBRwL1jmh4WKIA-f1CA","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"mx-auto max-w-3xl px-4 py-12 sm:px-6","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://learn.dhruvchheda.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Glossary\",\"item\":\"https://learn.dhruvchheda.com/glossary\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Exposure triangle\",\"item\":\"https://learn.dhruvchheda.com/glossary/exposure-triangle\"}]}"}}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"DefinedTerm\",\"name\":\"Exposure triangle\",\"description\":\"The relationship between aperture, shutter speed and ISO — the three controls that together decide how bright a photograph is.\",\"url\":\"https://learn.dhruvchheda.com/glossary/exposure-triangle\",\"inDefinedTermSet\":{\"@type\":\"DefinedTermSet\",\"name\":\"Learn Photography glossary\",\"url\":\"https://learn.dhruvchheda.com/glossary\"}}"}}],["$","nav",null,{"aria-label":"Breadcrumb","className":"text-sm text-ink-muted","children":["$","ol",null,{"className":"flex flex-wrap items-center gap-1.5","children":[["$","li","/",{"className":"flex items-center gap-1.5","children":[["$","$L2",null,{"href":"/","className":"hover:text-accent","children":"Home"}],["$","span",null,{"aria-hidden":"true","className":"text-ink-faint","children":"/"}]]}],["$","li","/glossary",{"className":"flex items-center gap-1.5","children":[["$","$L2",null,{"href":"/glossary","className":"hover:text-accent","children":"Glossary"}],["$","span",null,{"aria-hidden":"true","className":"text-ink-faint","children":"/"}]]}],["$","li","/glossary/exposure-triangle",{"className":"flex items-center gap-1.5","children":["$","span",null,{"aria-current":"page","className":"text-ink","children":"Exposure triangle"}]}]]}]}],["$","h1",null,{"className":"mt-6 text-4xl font-semibold","children":"Exposure triangle"}],["$","p",null,{"className":"mt-2 text-sm text-ink-faint","children":["Also called ","exposure trio"]}],["$","div",null,{"className":"prose mt-8","children":"$undefined"}],["$","section",null,{"aria-labelledby":"term-lessons","className":"mt-10","children":[["$","h2",null,{"id":"term-lessons","className":"text-xl font-semibold","children":"Where this is explained properly"}],["$","ul",null,{"className":"mt-3 flex flex-col gap-2","children":[["$","li","the-exposure-triangle",{"children":["$","$L2",null,{"href":"/learn/the-exposure-triangle","className":"text-accent underline","children":"The exposure triangle"}]}]]}]]}],["$","section",null,{"aria-labelledby":"term-related","className":"mt-10","children":[["$","h2",null,{"id":"term-related","className":"text-xl font-semibold","children":"Related terms"}],["$","ul",null,{"className":"mt-3 flex flex-wrap gap-2","children":[["$","li","aperture",{"children":["$","$L2",null,{"href":"/glossary/aperture","className":"rounded-full border border-rule px-3 py-1 text-sm hover:border-rule-strong","children":"Aperture"}]}],["$","li","shutter-speed",{"children":["$","$L2",null,{"href":"/glossary/shutter-speed","className":"rounded-full border border-rule px-3 py-1 text-sm hover:border-rule-strong","children":"Shutter speed"}]}],["$","li","iso",{"children":["$","$L2",null,{"href":"/glossary/iso","className":"rounded-full border border-rule px-3 py-1 text-sm hover:border-rule-strong","children":"ISO"}]}],["$","li","stop",{"children":["$","$L2",null,{"href":"/glossary/stop","className":"rounded-full border border-rule px-3 py-1 text-sm hover:border-rule-strong","children":"Stop"}]}]]}]]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":"$@6","staleTime":"$7","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L8",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L9",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Exposure triangle — Learn Photography"}],"$La","$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21"]}]}]}],"$L22"]}],"isPartial":"$@23","staleTime":"$7","varyParams":null},{"rsc":"$L24","isPartial":"$@25","staleTime":"$7","varyParams":"$26"},{"rsc":"$L27","isPartial":"$@28","staleTime":"$7","varyParams":"$26"}],"isUpgradeableISRFallback":false,"a":"$@29","rootVaryParams":null,"needsRuntimeRequest":"$@2a"}
+2b:I[556,[],"IconMark"]
+2c:I[8172,[],""]
+2d:I[4829,[],""]
+5:null
+a:["$","meta","1",{"name":"description","content":"The relationship between aperture, shutter speed and ISO — the three controls that together decide how bright a photograph is."}]
+b:["$","link","2",{"rel":"canonical","href":"https://learn.dhruvchheda.com/glossary/exposure-triangle/"}]
+c:["$","meta","3",{"property":"og:title","content":"Exposure triangle"}]
+d:["$","meta","4",{"property":"og:description","content":"The relationship between aperture, shutter speed and ISO — the three controls that together decide how bright a photograph is."}]
+e:["$","meta","5",{"property":"og:url","content":"https://learn.dhruvchheda.com/glossary/exposure-triangle/"}]
+f:["$","meta","6",{"property":"og:site_name","content":"Learn Photography"}]
+10:["$","meta","7",{"property":"og:locale","content":"en_GB"}]
+11:["$","meta","8",{"property":"og:image","content":"https://learn.dhruvchheda.com/labs/learn-photography/glossary/exposure-triangle/opengraph-image?0d78e8cbe8f0e232"}]
+12:["$","meta","9",{"property":"og:image:type","content":"image/png"}]
+13:["$","meta","10",{"property":"og:image:width","content":"1200"}]
+14:["$","meta","11",{"property":"og:image:height","content":"630"}]
+15:["$","meta","12",{"property":"og:image:alt","content":"Learn Photography"}]
+16:["$","meta","13",{"property":"og:type","content":"website"}]
+17:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
+18:["$","meta","15",{"name":"twitter:title","content":"Exposure triangle"}]
+19:["$","meta","16",{"name":"twitter:description","content":"The relationship between aperture, shutter speed and ISO — the three controls that together decide how bright a photograph is."}]
+1a:["$","meta","17",{"name":"twitter:image","content":"https://learn.dhruvchheda.com/labs/learn-photography/glossary/exposure-triangle/opengraph-image?0d78e8cbe8f0e232"}]
+1b:["$","meta","18",{"name":"twitter:image:alt","content":"Learn Photography"}]
+1c:["$","meta","19",{"name":"twitter:image:type","content":"image/png"}]
+1d:["$","meta","20",{"name":"twitter:image:width","content":"1200"}]
+1e:["$","meta","21",{"name":"twitter:image:height","content":"630"}]
+1f:["$","link","22",{"rel":"icon","href":"/labs/learn-photography/icon.svg?ce5eef5a6bc4ce4b","type":"image/svg+xml","sizes":"any"}]
+20:["$","link","23",{"rel":"apple-touch-icon","href":"/labs/learn-photography/apple-icon?43523338ca115fcb","type":"image/png","sizes":"180x180"}]
+21:["$","$L2b","24",{}]
+22:["$","meta",null,{"name":"next-size-adjust","content":""}]
+24:["$","$1","c",{"children":[null,["$","$L2c",null,{"parallelRouterKey":"children","template":["$","$L2d",null,{}]}]]}]
+27:["$","$1","c",{"children":[null,["$","$L2c",null,{"parallelRouterKey":"children","template":["$","$L2d",null,{}]}]]}]
+2a:true
+7:300
+7:C
+29:0
+23:"$undefined"
+25:"$undefined"
+28:"$undefined"
+6:"$undefined"

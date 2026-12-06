@@ -1,0 +1,16 @@
+// Completed short films in the sample filmmaker's working archive.
+export const archive=[
+ {id:'paper-boats',title:'Paper Boats',year:2022,art:'tidal-map',role:'Director',brief:'A ferry clerk finds a child folding yesterday’s unused tickets into boats.',scenes:[
+ ['EXT. FERRY STEPS - MORNING','A paper boat noses through the tide line. A ticket number runs blue along its keel.','MIRA','That one could have taken you across.','A boy squints at the far bank. He places a second boat in the wake of the first.'],
+ ['INT. TICKET WINDOW - DAY','Mira pulls the spool from the machine. The boy waits with his palms flat on the counter.','BOY','It was for my father. He missed the last one.','She tears off a clean return ticket. He starts to fold it. She covers it with her hand.'],
+ ['EXT. FERRY DECK - DUSK','Across the water, a man lifts a hand. The boy holds up the ticket, crease-free.','MIRA','Keep the other half.','The ferry breaks the paper fleet apart. One boat rights itself and floats on.']]},
+ {id:'after-the-siren',title:'After the Siren',year:2024,art:'radio-silence',role:'Second unit director',brief:'A factory timekeeper winds a clock for the final shift in a closed mill.',scenes:[
+ ['INT. MILL CLOCK ROOM - DAWN','Shafi climbs a narrow ladder. His winding key hangs where the brass bell used to be.','SHAFI','Last time, then.','Downstairs a broom stops moving. A woman is listening.'],
+ ['EXT. MILL GATE - MORNING','Workers stand on the pavement with lunch tins. The factory clock advances one minute. No siren.','LATA','We could hear it from the river.','She taps the side of her tin. Another worker answers. The rhythm travels back down the queue.'],
+ ['INT. CLOCK ROOM - CONTINUOUS','The tapping reaches Shafi through the floor. He sets the key on the sill.','SHAFI','Right on time.','He opens both windows. Below, the people fall into step, walking away from the gate.']]},
+ {id:'last-collection',title:'Last Collection',year:2025,art:'last-bus',role:'Writer',brief:'On the final postal round, a driver must choose where to deliver a letter addressed only to a tune.',scenes:[
+ ['INT. POST BUS - AFTERNOON','In the driver’s mirror, a girl whistles four notes. Asha looks at the four marks on an envelope.','ASHA','Once more. Slower.','The girl repeats the tune. An old passenger leans out to see the paper.'],
+ ['EXT. HILL BEND - SUNSET','The passenger points to a roof with a blue tank. Asha sounds the horn in four short bursts.','PASSENGER','The last one goes up.','From the roof, a whistle answers. The girl is already on the steps.'],
+ ['EXT. BLUE HOUSE - EVENING','Asha leaves the envelope under a glass. Behind the curtain someone hums the tune correctly.','GIRL','Did we get it there?','Asha stamps the empty air. The girl laughs. The bus rolls down the hill with its lights on.']]}
+];
+export function archivedDocuments(){return archive.map(f=>({id:f.id,revision:0,history:[],doc:{id:f.id,title:f.title,author:'Anika Sen',paper:'A4',scenes:f.scenes.map(([heading,action,name,dialogue,close],i)=>({id:f.id+'-'+i,heading,act:i+1,notes:'',summary:action,blocks:[['Action',action],['Character',name],['Dialogue',dialogue],['Action',close]].map(([type,text],j)=>({id:f.id+'-'+i+'-'+j,type,text}))}))}}));}

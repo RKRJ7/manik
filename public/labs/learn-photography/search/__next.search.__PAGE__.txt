@@ -1,0 +1,22 @@
+1:"$Sreact.fragment"
+2:I[3549,["3549","static/chunks/3549-d5e4a49f1c9798f8.js","2959","static/chunks/app/search/page-89fc3ee5cf6fb42e.js"],""]
+3:I[99,["3549","static/chunks/3549-d5e4a49f1c9798f8.js","2959","static/chunks/app/search/page-89fc3ee5cf6fb42e.js"],"SearchClient"]
+4:I[8937,[],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[8937,[],"ViewportBoundary"]
+a:I[8937,[],"MetadataBoundary"]
+b:I[556,[],"IconMark"]
+d:I[8172,[],""]
+e:I[4829,[],""]
+8:X
+10:X
+10:C
+0:{"buildId":"ZVXBRwL1jmh4WKIA-f1CA","data":[{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto max-w-3xl px-4 py-12 sm:px-6","children":[["$","nav",null,{"aria-label":"Breadcrumb","className":"text-sm text-ink-muted","children":["$","ol",null,{"className":"flex flex-wrap items-center gap-1.5","children":[["$","li","/",{"className":"flex items-center gap-1.5","children":[["$","$L2",null,{"href":"/","className":"hover:text-accent","children":"Home"}],["$","span",null,{"aria-hidden":"true","className":"text-ink-faint","children":"/"}]]}],["$","li","/search",{"className":"flex items-center gap-1.5","children":["$","span",null,{"aria-current":"page","className":"text-ink","children":"Search"}]}]]}]}],["$","h1",null,{"className":"mt-6 text-4xl font-semibold","children":"Search"}],["$","div",null,{"className":"mt-8","children":["$","$L3",null,{}]}]]}],null,["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Search — Learn Photography"}],["$","meta","1",{"name":"description","content":"Search the lessons, glossary, FAQ and practice challenges."}],["$","link","2",{"rel":"canonical","href":"https://learn.dhruvchheda.com/search/"}],["$","meta","3",{"property":"og:title","content":"Search"}],["$","meta","4",{"property":"og:description","content":"Search the lessons, glossary, FAQ and practice challenges."}],["$","meta","5",{"property":"og:url","content":"https://learn.dhruvchheda.com/search/"}],["$","meta","6",{"property":"og:site_name","content":"Learn Photography"}],["$","meta","7",{"property":"og:locale","content":"en_GB"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Search"}],["$","meta","11",{"name":"twitter:description","content":"Search the lessons, glossary, FAQ and practice challenges."}],["$","link","12",{"rel":"icon","href":"/labs/learn-photography/icon.svg?ce5eef5a6bc4ce4b","type":"image/svg+xml","sizes":"any"}],["$","link","13",{"rel":"apple-touch-icon","href":"/labs/learn-photography/apple-icon?43523338ca115fcb","type":"image/png","sizes":"180x180"}],["$","$Lb","14",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"isPartial":"$@c","staleTime":"$8","varyParams":null},{"rsc":["$","$1","c",{"children":[null,["$","$Ld",null,{"parallelRouterKey":"children","template":["$","$Le",null,{}]}]]}],"isPartial":"$@f","staleTime":"$8","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@11","rootVaryParams":null,"needsRuntimeRequest":"$@12"}
+6:null
+12:true
+8:300
+8:C
+11:0
+c:"$undefined"
+f:"$undefined"
+7:"$undefined"

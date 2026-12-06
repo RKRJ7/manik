@@ -1,0 +1,35 @@
+import React,{useEffect,useRef,useState} from 'react';
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {buildObject,dispose} from './geometry';
+export function Viewport({doc,selected,onSelect,onTransform,mode,snap,view,grid,api}){
+ const host=useRef(),runtime=useRef(),latest=useRef();latest.current={doc,selected,onSelect,onTransform,view};const [error,setError]=useState('');
+ useEffect(()=>{
+ let renderer;try{renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})}catch{setError('WebGL is unavailable. Enable hardware acceleration or use a WebGL-capable browser. Your set remains editable in the object list.');return}
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.05,500),shotCamera=new T.PerspectiveCamera(45,1,.05,500);
+ camera.position.set(11,9,13);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1,0);controls.enableDamping=true;controls.maxDistance=80;controls.minDistance=.3;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;
+ host.current.appendChild(renderer.domElement);const world=new T.Group();scene.add(world);
+ const ambient=new T.HemisphereLight('#dce9ff','#34302b',1),sun=new T.DirectionalLight('#fff1da',2);sun.position.set(-5,10,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20});scene.add(ambient,sun);
+ const floor=new T.Mesh(new T.BoxGeometry(1,.08,1),new T.MeshStandardMaterial({color:'#686762',roughness:.9}));floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
+ const gridHelper=new T.GridHelper(40,40,'#889499','#525e68');gridHelper.position.y=.003;scene.add(gridHelper);
+ const transform=new TransformControls(camera,renderer.domElement);scene.add(transform.getHelper());const outline=new T.BoxHelper(undefined,'#ffad80');outline.visible=false;scene.add(outline);
+ let dragging=false,start=null,frame;
+ transform.addEventListener('dragging-changed',e=>{dragging=e.value;controls.enabled=!e.value;if(!e.value&&transform.object){const o=transform.object;latest.current.onTransform(o.userData.id,{position:o.position.toArray().map(n=>Math.max(-100,Math.min(100,n))),rotation:[o.rotation.x,o.rotation.y,o.rotation.z].map(n=>T.MathUtils.radToDeg(n)%360),scale:o.scale.toArray().map(n=>Math.max(.05,Math.min(20,n)))})}});
+ transform.addEventListener('objectChange',()=>{if(transform.object)outline.setFromObject(transform.object)});
+ const down=e=>{start=[e.clientX,e.clientY]};const up=e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>4||dragging||transform.axis||latest.current.view==='camera')return;const rect=renderer.domElement.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=ray.intersectObjects(world.children,true).find(h=>h.object.visible&&h.object.parent.visible);latest.current.onSelect(hit?.object.userData.id||null)};
+ renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointerup',up);
+ const resize=()=>{const w=host.current.clientWidth,h=host.current.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(host.current);resize();
+ function shot(){const c=latest.current.doc.camera;shotCamera.position.fromArray(c.position);shotCamera.lookAt(...c.target);shotCamera.aspect=c.aspect;shotCamera.fov=T.MathUtils.radToDeg(2*Math.atan(36/c.aspect/(2*c.lens)));shotCamera.updateProjectionMatrix();return shotCamera}
+ function render(){controls.update();const w=host.current.clientWidth,h=host.current.clientHeight;renderer.setViewport(0,0,w,h);renderer.setScissorTest(false);if(latest.current.view!=='camera')renderer.render(scene,camera);else{renderer.setClearColor('#10141b');renderer.clear()}if(latest.current.view==='camera'){const c=shot(),aspect=c.aspect;const rw=Math.min(w,h*aspect),rh=rw/aspect;renderer.setViewport((w-rw)/2,(h-rh)/2,rw,rh);renderer.setScissor((w-rw)/2,(h-rh)/2,rw,rh);renderer.setScissorTest(true);renderer.clear();renderer.render(scene,c);renderer.setScissorTest(false)}frame=requestAnimationFrame(render)}render();
+ runtime.current={scene,camera,controls,transform,world,floor,ambient,sun,gridHelper,outline};
+ api.current={captureCamera:()=>({position:camera.position.toArray(),target:controls.target.toArray()}),image:()=>{const size=new T.Vector2();renderer.getSize(size);const c=shot();const hidden=[gridHelper,outline,transform.getHelper()].map(n=>[n,n.visible]);hidden.forEach(([n])=>n.visible=false);renderer.setSize(1920,Math.round(1920/c.aspect),false);renderer.setViewport(0,0,1920,Math.round(1920/c.aspect));renderer.setScissorTest(false);renderer.render(scene,c);const url=renderer.domElement.toDataURL('image/png');hidden.forEach(([n,v])=>n.visible=v);renderer.setSize(size.x,size.y);return url},exportGLB:async()=>{const root=new T.Group();root.add(world.clone(true),floor.clone());return new GLTFExporter().parseAsync(root,{binary:true})}};
+ return()=>{cancelAnimationFrame(frame);observer.disconnect();renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointerup',up);controls.dispose();transform.dispose();dispose(scene);renderer.dispose();renderer.domElement.remove();api.current=null;runtime.current=null};
+ },[]);
+ useEffect(()=>{const r=runtime.current;if(!r)return;r.transform.detach();while(r.world.children.length){const child=r.world.children[0];r.world.remove(child);dispose(child)}for(const o of doc.objects)r.world.add(buildObject(o));r.floor.scale.set(doc.room.width,1,doc.room.depth);r.floor.material.color.set(doc.room.color);r.scene.background=new T.Color(doc.environment.background);r.ambient.intensity=doc.environment.ambient;r.sun.intensity=doc.environment.sun;},[doc]);
+ useEffect(()=>{const r=runtime.current;if(!r)return;const obj=r.world.children.find(o=>o.userData.id===selected),data=doc.objects.find(o=>o.id===selected);r.transform.detach();r.outline.visible=!!obj&&data.visible&&view!=='camera';if(obj){r.outline.setFromObject(obj);if(!data.locked&&data.visible&&view!=='camera')r.transform.attach(obj)}r.transform.setMode(mode);r.transform.setTranslationSnap(snap?.25:null);r.transform.setRotationSnap(snap?Math.PI/12:null);r.gridHelper.visible=grid&&view!=='camera';},[doc,selected,mode,snap,view,grid]);
+ useEffect(()=>{const r=runtime.current;if(!r)return;r.controls.enabled=view!=='camera';if(view==='top'){r.camera.position.set(0,22,.01);r.controls.target.set(0,0,0)}else if(view==='orbit'){r.camera.position.set(11,9,13);r.controls.target.set(0,1,0)}r.controls.update()},[view]);
+ return <div className="set-canvas" ref={host} aria-label="Interactive 3D set viewport">{error&&<p role="alert">{error}</p>}</div>
+}

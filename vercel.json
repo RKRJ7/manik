@@ -1,0 +1,13 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {"api/set-suggestions.js": {"maxDuration": 60}},
+  "rewrites": [
+    {"source": "/studio/:path*", "destination": "/index.html"},
+    {"source": "/marketplace/:path*", "destination": "/index.html"},
+    {"source": "/academy/:path*", "destination": "/index.html"},
+    {"source": "/profile/:path*", "destination": "/index.html"},
+    {"source": "/people", "destination": "/index.html"},
+    {"source": "/account", "destination": "/index.html"}
+  ]
+}

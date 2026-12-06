@@ -1,0 +1,29 @@
+Original applications integrated in manik
+=======================================
+Depth of Field Simulator — Jack Herrington
+https://github.com/jherr/depth-of-field
+MIT license in depth-of-field/LICENSE.txt.
+Full upstream application built with a local deployment base path.
+
+Optical Explorer
+https://github.com/maninka123/Interactive-Camera-FOV-Simulator
+MIT license in Interactive-Camera-FOV-Simulator/LICENSE.
+Full upstream application built with a local deployment base path.
+
+Real Face — Sam Uhrich
+https://github.com/uhrichsam4/real-face
+MIT license in real-face/LICENSE. Original standalone application.
+
+Pixless — The Pixless Authors
+https://github.com/davidnoronha1/pixless
+MIT license in pixless/LICENSE. Original HTML, CSS and bundled JavaScript.
+
+Other applications load at the original publisher's URL, preserving their
+complete interface and features. Attribution and repository links are shown
+beside each lesson. See vendor/labs for retained source and build adaptation.
+
+Learn Photography — Dhruv Chheda
+https://github.com/chhedadhruv/learn-photography
+MIT license in learn-photography/LICENSE.
+Static export deployment adaptations: base path, relative search index and
+static metadata routes. The original lessons, challenges and simulator remain.

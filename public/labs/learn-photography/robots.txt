@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://learn.dhruvchheda.com
+Sitemap: https://learn.dhruvchheda.com/sitemap.xml
