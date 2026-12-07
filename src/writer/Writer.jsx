@@ -1,5 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {block,documents,download,draft,importFDX,save,scene,types} from './model';
+import {Icon} from '../studio/ui';
 import './writer.css';
 
 export function Writer({legacyScene}){
@@ -26,7 +27,7 @@ function Editor({record,list,legacyScene}){
   function persist(next,versions){
     pending.current++;setStatus('Saving…');
     queue.current=queue.current.then(async()=>{
-      try{if(!failure.current)revision.current=await save({id:next.id,doc:next,history:versions},revision.current);}
+      try{if(!failure.current)revision.current=await save({...record,doc:next,history:versions},revision.current);}
       catch(e){failure.current=true;setStatus(e.message);}
       finally{pending.current--;if(!failure.current&&!pending.current)setStatus('Saved to your account');}
     });
@@ -74,7 +75,16 @@ function Editor({record,list,legacyScene}){
   return <div className={'writing'+(focus?' focused':'')} onKeyDown={e=>{
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)travel(redo,undo);else travel(undo,redo);}
   }}>
-    <header className="write-head"><div><small>SCREENWRITING</small><h1>{doc.title||'Untitled screenplay'}</h1></div><span role="status">{status}</span><a className="action" href="/studio#new-story">New story</a><a className="back" href={'/studio/production?'+new URLSearchParams({script:doc.id,scene:current.id})}>Production plan</a><button onClick={()=>setFocus(!focus)}>{focus?'Exit focus':'Focus mode'}</button></header>
+    <header className="write-head">
+      <div className="write-title"><small>SCREENWRITING</small><h1>{doc.title||'Untitled screenplay'}</h1></div>
+      <a className="write-production" href={'/studio/production?'+new URLSearchParams({script:doc.id,scene:current.id})}>
+        <Icon name="shots" size={16}/>Production plan
+      </a>
+      <div className="write-utilities">
+        <span role="status">{status}</span>
+        <button onClick={()=>setFocus(!focus)}>{focus?'Exit focus':'Focus mode'}</button>
+      </div>
+    </header>
     <div className="write-grid"><nav aria-label="Writing tools">{groups.map((x,i)=><button key={x} aria-pressed={panel===x} onClick={()=>setPanel(x)}><span aria-hidden="true">{['▤','▦','♙','◷','⌕','▧'][i]}</span>{x}</button>)}</nav>
     <aside className="write-side"><h2>{panel}</h2>
     {panel==='Scenes'&&<><input aria-label="Filter scenes" placeholder="Find a scene…" value={query} onChange={e=>setQuery(e.target.value)}/>{doc.scenes.map((s,i)=>s.heading.toLowerCase().includes(query.toLowerCase())&&<button className="scene-choice" key={s.id} aria-pressed={s.id===current.id} onClick={()=>select(s)}><small>SCENE {String(i+1).padStart(2,'0')}</small>{s.heading||'Untitled scene'}</button>)}<button onClick={()=>{const s=scene();change({...doc,scenes:[...doc.scenes,s]});select(s);}}>+ Add scene</button><div className="write-row"><button disabled={current===doc.scenes[0]} onClick={()=>move(-1)}>Move up</button><button disabled={current===doc.scenes.at(-1)} onClick={()=>move(1)}>Move down</button></div></>}

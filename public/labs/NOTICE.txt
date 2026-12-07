@@ -18,9 +18,9 @@ Pixless — The Pixless Authors
 https://github.com/davidnoronha1/pixless
 MIT license in pixless/LICENSE. Original HTML, CSS and bundled JavaScript.
 
-Other applications load at the original publisher's URL, preserving their
-complete interface and features. Attribution and repository links are shown
-beside each lesson. See vendor/labs for retained source and build adaptation.
+The Academy also provides Manik exercises for motion blur, eyelines, lighting
+and waveform comparison. Faculty credits appear beside the lessons. See
+vendor/labs for retained source and build adaptations for bundled labs.
 
 Learn Photography — Dhruv Chheda
 https://github.com/chhedadhruv/learn-photography

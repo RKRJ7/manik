@@ -1,6 +1,6 @@
 import {Identity} from '../cloud/identity';
 import {supabase} from '../cloud/client';
-import {Account} from '../cloud/Account';
+import {Account,SignInScreen} from '../cloud/Account';
 import {craftMembers} from '../community/members';
 import {Directory} from '../community/Directory';
 import React,{lazy,Suspense} from 'react';
@@ -13,7 +13,7 @@ import {Community,useCommunity} from '../community/state';
 import {AcademyHome,Workshop} from '../community/Academy';
 import {tracks} from '../community/labs';
 import {makers} from '../community/catalog';
-import {Portfolio,Publish} from '../community/Exchange';
+import {Portfolio,Publish,PurchasedScreenplay} from '../community/Exchange';
 import '../community/community.css';
 import {listings} from './data';
 import './studio.css';
@@ -42,6 +42,8 @@ function resolvePage(path,publications=[]) {
   if(track)return ['Academy',track.title,<Workshop track={track}/>];
   const maker=[...makers,...craftMembers].find(m=>path==='/profile/'+m.id);
   if(maker)return ['Profile',maker.name,<Portfolio maker={maker}/>];
+  const screenplay = path.match(/^\/marketplace\/([\w-]+)\/screenplay$/);
+  if (screenplay) return ['Marketplace', 'Purchased screenplay', <PurchasedScreenplay listingId={screenplay[1]}/>];
   const film = [...publications,...listings].find(f => path === '/marketplace/' + f.id);
   if (film) return ['Marketplace', film.title, <Listing film={film}/>];
   return ['', 'Page unavailable', <><Heading context="Page unavailable" title="This page couldn’t be found"/><LinkButton href="/studio">Return to the studio</LinkButton></>];
@@ -81,7 +83,8 @@ function Workspace(){
    return ()=>data.subscription.unsubscribe();
  },[]);
  if(session===undefined)return <div className="boot" role="status">Opening Manik…</div>;
- if(!session?.user)return <div className="work" data-theme="dark"><main className="wrap"><a className="brand" href="/">MANIK</a><Account/></main></div>;
+ if(!session?.user)return <SignInScreen/>;
+ if(path==='/account'&&new URLSearchParams(location.search).get('reset')==='1')return <Identity.Provider value={session.user}><SignInScreen/></Identity.Provider>;
  if(path.startsWith('/labs/'))return <Lab token={session.access_token}/>;
  return <Identity.Provider key={session.user.id} value={session.user}>{/^\/(academy|profile|marketplace)(\/|$)/.test(path)?<Community><CommunityPage/></Community>:<Page/>}</Identity.Provider>;
 }

@@ -60,3 +60,8 @@ hydrated on load to preserve existing editor/export workflows. Unreferenced
 uploads are retained; storage cleanup and account-export/deletion administration
 are operational follow-ups. Large media streaming should use a dedicated media
 pipeline as the catalogue grows.
+
+Studio story posters use the same owner-only `workspace-assets` bucket. The
+story stores a private object path and the Studio requests temporary signed URLs
+for display. The existing workspace migration covers these uploads. Publishing
+a Marketplace listing uses the separate public `listing-posters` bucket.

@@ -15,9 +15,8 @@
             <form method="dialog" class="flex flex-col p-4 rounded-md gap-4">
                 <p>Current Palette:</p>
                 <div id="paletteDisplay" class="flex flex-wrap"></div>
-                <label for="palette">Input hex codes (Get from <a href="https://lospec.com/palette-list"
-                        class="underline text-blue-500">Lospec</a>):</label>
-                <textarea name="palette" id="" rows="5" cols="50" class="border"></textarea>
+                <label for="palette">Palette hex codes</label>
+                <textarea name="palette" id="palette" rows="5" cols="50" class="border"></textarea>
                 <div><input type="submit" value="Submit" class="shadow-md bg-blue-500 py-2 px-4 rounded-md text-white ">
                 </div>
             </form>
@@ -27,7 +26,7 @@
                     style="image-rendering: pixelated;"></canvas></div>
             <div class="w-full flex-1 flex bg-gray-800 p-4 shadow-md rounded-b-md">
                 <div class="mr-auto flex justify-center items-center gap-4 ">
-                    <button class="text-white  fill-white" id="palette-btn">
+                    <button class="text-white  fill-white" id="palette-btn" aria-label="Edit palette">
                         <svg viewBox="0 0 24 24" width="32" height="32" xmlns="http://www.w3.org/2000/svg"
                             fill-rule="evenodd" clip-rule="evenodd">
                             <path
@@ -35,12 +34,12 @@
                         </svg>
                     </button>
                 </div>
-                <button class="text-white mx-auto" id="shutter-btn">
+                <button class="text-white mx-auto" id="shutter-btn" aria-label="Capture image">
                     <div style="border: 0.4em solid white; padding: 0.2em; border-radius: 100%;">
                         <div style="width: 2em; height: 2em; border-radius: 100%; background-color: white;"></div>
                     </div>
                 </button>
-                <button class="text-white ml-auto" id="switch-btn">
+                <button class="text-white ml-auto" id="switch-btn" aria-label="Switch camera">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
                         <path fill="currentColor"
                             d="m17.207 2.293l-1.414 1.414L18.086 6H13v2h5.086l-2.293 2.293l1.414 1.414L21.914 7zM7 11.5a4.5 4.5 0 1 0 0-9a4.5 4.5 0 0 0 0 9M5.914 18l2.293 2.293l-1.414 1.414L2.086 17l4.707-4.707l1.414 1.414L5.914 16H11v2zM14 13a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1z" />

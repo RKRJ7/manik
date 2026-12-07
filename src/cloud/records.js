@@ -1,11 +1,18 @@
 import {supabase,cloudUser,cloudError} from './client';
 const prefix='manik-storage:';
+export async function uploadWorkspaceAsset(blob, ownerId){
+ const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+ const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+ const path=ownerId+'/'+hash;
+ const {error}=await supabase.storage.from('workspace-assets').upload(path,blob,{contentType:blob.type||'application/octet-stream',upsert:false});
+ if(error&&!/already exists|duplicate/i.test(error.message))throw cloudError(error);
+ return path;
+}
 // Binary content lives in private Storage; JSON stores durable paths, never expiring URLs.
 async function pack(value,user){
  if(typeof value==='string'&&value.startsWith('data:')){
  const blob=await(await fetch(value)).blob();if(blob.size>8*1024*1024)throw Error('Attachments must be under 8 MB.');
- const digest=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');const path=user+'/'+hash;
- const {error}=await supabase.storage.from('workspace-assets').upload(path,blob,{contentType:blob.type||'application/octet-stream',upsert:false});if(error&&!/already exists|duplicate/i.test(error.message))throw cloudError(error);return prefix+path;
+ return prefix+await uploadWorkspaceAsset(blob,user);
  }
  if(Array.isArray(value))return Promise.all(value.map(v=>pack(v,user)));
  if(value&&typeof value==='object')return Object.fromEntries(await Promise.all(Object.entries(value).map(async([k,v])=>[k,await pack(v,user)])));

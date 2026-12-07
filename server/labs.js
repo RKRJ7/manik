@@ -19,8 +19,9 @@ export async function labHandler(req,res){
      headers:{apikey:process.env.VITE_SUPABASE_PUBLISHABLE_KEY,authorization},signal:AbortSignal.timeout(8000)
    });
    if(!auth.ok){res.statusCode=401;return res.end();}
-   const html=await readFile(path.join(process.cwd(),'public',file));
-   res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);
+   const html=await readFile(path.join(process.cwd(),'public',file),'utf8');
+   const workshop=html.replace(/<head\b[^>]*>/i,head=>head+'<script src="/lab-navigation.js"></script>');
+   res.setHeader('Content-Type','text/html; charset=utf-8');res.end(workshop);
  }catch(error){res.statusCode=error.code==='ENOENT'?404:503;res.end();}
 }
 export function protectedLabs(){
