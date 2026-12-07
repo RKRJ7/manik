@@ -28,7 +28,7 @@ node --test tests/*.test.js
 - Original sample listings and released-film references with credited sources
 - Interactive cinematography applications, exercises and sample completion records
 - 16 procedural 3D sets and 38 editable assets, cameras, lighting and GLB export
-- Offline design proposals and authenticated OpenAI and Gemini suggestions
+- Offline design proposals and authenticated Gemini suggestions
 - Supabase accounts, private cloud workspaces and storage, public listing publication
 - Explicit import of a device's guest work into an account
 

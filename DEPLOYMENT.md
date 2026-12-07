@@ -26,10 +26,8 @@ function. Set these environment variables in Vercel, then deploy:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
-- `OPENAI_API_KEY` (server only)
-- `GEMINI_API_KEY` (server only, used alone or when OpenAI reports exhausted credits or a rate limit)
-- `GEMINI_MODEL` (optional model override)
-- `OPENAI_MODEL` (default `gpt-4.1-mini`)
+- `GEMINI_API_KEY` (required for hosted suggestions, server only)
+- `GEMINI_MODEL` (optional, defaults to `gemini-3.5-flash-lite`)
 
 Never commit `.env.local`. Restart the local server after editing it. Changing
 VITE_ values on Vercel requires a fresh build. Add the deployed origin to Supabase
@@ -41,7 +39,7 @@ Live anonymous access checks passed after migration: public catalogue is readabl
 
 Create two test accounts. Verify that account B cannot load account A's drafts,
 production records, attachments or sets. Test a second-tab stale save, password
-reset, guest import, public poster publication, and one signed-in OpenAI request.
+reset, guest import, public poster publication, and one signed-in Gemini request.
 The AI route requires a verified session and consumes a database quota before
 calling the provider (20 attempts/user/day, including failed provider calls).
 
